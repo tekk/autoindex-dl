@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autoindex-dl"
+version = "0.1.0"
+description = "Async recursive mirroring of Apache/Nginx autoindex directories"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Tekk" },
+]
+license = { text = "GPL-3.0-or-later" }
+dependencies = [
+    "aiohttp>=3.9",
+    "beautifulsoup4>=4.12",
+    "requests>=2.31",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-mock>=3.10.0",
+    "aioresponses>=0.7.4",
+    "responses>=0.23.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/tekk/autoindex-dl"
+Repository = "https://github.com/tekk/autoindex-dl"
+
+[project.scripts]
+autoindex-dl = "autoindex_dl.async_cli:main"
+autoindex-dl-aria2 = "autoindex_dl.aria2_cli:main"
+
+[tool.setuptools]
+packages = ["autoindex_dl"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_functions = "test_*"
+python_classes = "Test*"
+addopts = "-v --tb=short"
+asyncio_mode = "auto"
+
+[tool.coverage.run]
+source = ["autoindex_dl"]
+omit = ["tests/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if __name__ == .__main__.:",
+    "raise AssertionError",
+    "raise NotImplementedError",
+]
